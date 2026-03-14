@@ -1,66 +1,78 @@
 import React, { useEffect } from 'react';
 import './index.css';
-import goods01 from '../../assets/goods01.png';
 import useNavigate from '../../CRoute/useNavigate.js';
 import useAppear from '../../Hooks/useAppear.js';
-import axios from 'axios';
+
 export default function GoodsCard(props) {
-  const { type = 1 } = props;
+  const { 
+    type = 1,
+    id,
+    name = '商品名称',
+    price = 0,
+    sales = 0,
+    image,
+    isNew = false,
+    rating = 5,
+    category = '',
+    brand = ''
+  } = props;
+  
   const navigator = useNavigate();
   const [ref, isAppear] = useAppear({
     threshold: 0,
     rootMargin: '40px',
     once: true
   });
-  const hanldeToDetailPage = () => {
-    // 跳轉到商品詳細頁面
+  
+  const handleToDetailPage = () => {
     navigator('/detail');
   };
-  
-  useEffect(() => {
-    console.log('isAppear',isAppear);
-    
-  },[isAppear]);
 
+  // 格式化价格
+  const formatPrice = (price) => {
+    return price.toLocaleString('zh-CN');
+  };
 
-  useEffect(() => {
-    if(isAppear){
-      // axios.get('/api/goods').then(res => {
-      //   console.log(res);
-      // });
+  // 格式化销量
+  const formatSales = (sales) => {
+    if (sales >= 10000) {
+      return `${(sales / 10000).toFixed(1)}万`;
     }
-
-  },[isAppear]);
+    return sales.toLocaleString('zh-CN');
+  };
 
   const renderGoodsCard = () => {
     if (type === 1) {
       return (
-        <div className="goods-card" onClick={hanldeToDetailPage}>
+        <div className="goods-card" onClick={handleToDetailPage}>
           <div className="cover">
-            <img src={goods01} alt="" />
+            <img src={image || '/images/default-goods.png'} alt={name} />
+            {isNew && <span className="new-tag">新品</span>}
           </div>
           <div className='info'>
-            <div className="name">很長的商品名稱，也不知道要寫什麼但這樣夠長了再多就刪掉。</div>
+            <div className="name">{name}</div>
             <div className="sales">
-              999,999 售出
+              {formatSales(sales)} 已售
+              {rating > 0 && <span className="rating">★ {rating}</span>}
             </div>
             <div className="price">
-              <span className='unit'>TWD</span>
-              <span className='value'>1,234,567</span>
+              <span className='unit'>¥</span>
+              <span className='value'>{formatPrice(price)}</span>
             </div>
           </div>
         </div>
       );
     } else if (type === 2) {
       return (
-        <div className="goods-card-type2" onClick={hanldeToDetailPage}>
+        <div className="goods-card-type2" onClick={handleToDetailPage}>
           <div className="cover">
-            <img src={goods01} alt="" />
+            <img src={image || '/images/default-goods.png'} alt={name} />
+            {isNew && <span className="new-tag small">新品</span>}
           </div>
           <div className='info'>
-            <div className="name">很長的商品名稱，也不知道要寫什麼但這樣夠長了再多就刪掉。</div>
-            <span className='unit'>TWD</span>
-            <span className='value'>1,234,567</span>
+            <div className="name">{name}</div>
+            <span className='unit'>¥</span>
+            <span className='value'>{formatPrice(price)}</span>
           </div>
         </div>
       );
@@ -69,12 +81,12 @@ export default function GoodsCard(props) {
         <div className="carrot-container">
           <div className="image-wrapper">
             <img
-              src="/images/carrots.jpg"
-              alt="一堆橙色胡萝卜"
+              src={image || '/images/carrots.jpg'}
+              alt={name}
             />
           </div>
           <p className="carrot-text">
-            某個很長但名稱，被截斷...
+            {name}
           </p>
         </div>
       );
@@ -83,9 +95,7 @@ export default function GoodsCard(props) {
 
   return (
     <div ref={ref}>
-      {
-        isAppear&& renderGoodsCard()
-      }
+      {isAppear && renderGoodsCard()}
     </div>
   );
 }

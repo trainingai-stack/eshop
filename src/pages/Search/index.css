@@ -1,10 +1,112 @@
 .search-page {
-    
-    .search-list{
-        width: 1500px;
-        margin: 0 auto;
-        display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        padding-top: 20px;
-    }
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.search-container {
+  width: 1500px;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+/* 搜索关键词展示 */
+.search-keyword-bar {
+  padding: 16px 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.keyword-label {
+  font-size: 14px;
+  color: #666;
+}
+
+.keyword-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: #FE2E00;
+  margin-left: 8px;
+}
+
+/* 商品列表 */
+.search-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  padding-top: 20px;
+}
+
+/* 空结果 */
+.empty-result {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.empty-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+}
+
+.empty-text {
+  font-size: 18px;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.empty-tips {
+  font-size: 14px;
+  color: #999;
+}
+
+/* 响应式 */
+@media (max-width: 1600px) {
+  .search-container {
+    width: 1200px;
+  }
+  
+  .search-list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 1280px) {
+  .search-container {
+    width: 960px;
+  }
+  
+  .search-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .search-container {
+    width: 720px;
+  }
+  
+  .search-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .search-container {
+    width: 100%;
+    padding: 10px;
+  }
+  
+  .search-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
 }
