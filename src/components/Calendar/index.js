@@ -232,7 +232,7 @@ export default function Calendar() {
                     }}
                     title={`${task.content} (${task.startDate.toLocaleDateString()} - ${task.endDate.toLocaleDateString()})`}
                   >
-                    {isStartDay && task.content}
+                    {(isStartDay || (i % 7 === 0)) && task.content}
                   </div>
                 );
               })}

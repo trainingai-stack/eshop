@@ -7,6 +7,10 @@
     padding-bottom: 24px;
     background-color: #fff;
     position: relative;
+    
+    .cate-select-first-level{
+      
+    }
     .cate-select-title{
         margin-bottom: 20px;
     }
@@ -41,7 +45,7 @@
         z-index: 999;
         top: 0;
         right: -880px;
-        transition: right 0.3s ease-in-out;
+    overflow-y: auto;
         padding: 30px;
         .cate-select-pannel-title{
             font-size: 16px;
@@ -50,6 +54,7 @@
         }
         .cate-select-pannel-content{
             display: flex;
+            flex-wrap: wrap;
             margin-bottom: 20px;
         }
         .cate-select-pannel-item{

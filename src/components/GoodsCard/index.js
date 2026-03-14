@@ -25,11 +25,11 @@ export default function GoodsCard(props) {
 
   useEffect(() => {
     if(isAppear){
-      axios.get('https://xxx.com/api/goods').then(res => {
-        console.log(res);
-      });
+      // axios.get('/api/goods').then(res => {
+      //   console.log(res);
+      // });
     }
-    
+
   },[isAppear]);
 
   const renderGoodsCard = () => {
