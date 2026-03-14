@@ -1,0 +1,300 @@
+.filter-panel {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  margin-bottom: 20px;
+}
+
+/* 排序栏 */
+.sort-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.sort-options {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sort-btn {
+  padding: 8px 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #666;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.sort-btn:hover {
+  border-color: #FE2E00;
+  color: #FE2E00;
+}
+
+.sort-btn.active {
+  background-color: #FE2E00;
+  border-color: #FE2E00;
+  color: #fff;
+}
+
+.result-count {
+  font-size: 14px;
+  color: #666;
+}
+
+.result-count .count {
+  color: #FE2E00;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.result-count .total {
+  color: #999;
+  font-size: 12px;
+}
+
+/* 筛选标签栏 */
+.filter-tags-bar {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  background-color: #fafafa;
+  border-bottom: 1px solid #f0f0f0;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tags-label {
+  font-size: 14px;
+  color: #666;
+  white-space: nowrap;
+}
+
+.filter-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1;
+}
+
+.filter-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  background-color: #fff;
+  border: 1px solid #FE2E00;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #FE2E00;
+  gap: 6px;
+}
+
+.tag-remove {
+  width: 16px;
+  height: 16px;
+  border: none;
+  background-color: transparent;
+  color: #FE2E00;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.tag-remove:hover {
+  background-color: #FE2E00;
+  color: #fff;
+}
+
+.reset-btn {
+  padding: 6px 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #666;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.reset-btn:hover {
+  border-color: #FE2E00;
+  color: #FE2E00;
+}
+
+/* 展开/收起按钮 */
+.filter-toggle-bar {
+  padding: 12px 20px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.filter-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #666;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.filter-toggle-btn:hover {
+  border-color: #FE2E00;
+  color: #FE2E00;
+}
+
+.toggle-icon {
+  font-size: 12px;
+  transition: transform 0.3s;
+}
+
+.toggle-icon.expanded {
+  transform: rotate(180deg);
+}
+
+/* 筛选条件面板 */
+.filter-conditions {
+  padding: 16px 20px;
+}
+
+.filter-section {
+  display: flex;
+  padding: 16px 0;
+  border-bottom: 1px dashed #e8e8e8;
+}
+
+.filter-section:last-child {
+  border-bottom: none;
+}
+
+.filter-label {
+  width: 80px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  flex-shrink: 0;
+  padding-top: 6px;
+}
+
+.filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  flex: 1;
+  align-items: center;
+}
+
+.filter-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 14px;
+  color: #666;
+}
+
+.filter-option:hover {
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+.filter-option.active {
+  background-color: #fff2f0;
+  color: #FE2E00;
+}
+
+.filter-option input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #FE2E00;
+}
+
+/* 自定义价格 */
+.custom-price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 16px;
+}
+
+.custom-price input {
+  width: 80px;
+  padding: 6px 10px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.custom-price input:focus {
+  border-color: #FE2E00;
+}
+
+.price-separator {
+  color: #999;
+  font-size: 14px;
+}
+
+.custom-price button {
+  padding: 6px 16px;
+  border: none;
+  border-radius: 4px;
+  background-color: #FE2E00;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.custom-price button:hover {
+  background-color: #e62900;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .sort-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .filter-section {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .filter-label {
+    width: auto;
+  }
+  
+  .custom-price {
+    margin-left: 0;
+    margin-top: 8px;
+    width: 100%;
+  }
+  
+  .filter-tags-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
