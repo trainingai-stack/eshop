@@ -1,0 +1,65 @@
+.filter-tags {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 12px 20px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.filter-tags-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-tags-label {
+  font-size: 14px;
+  color: #999;
+  margin-right: 5px;
+}
+
+.filter-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background-color: rgba(124, 51, 197, 0.08);
+  border: 1px solid rgba(124, 51, 197, 0.3);
+  border-radius: 4px;
+  font-size: 13px;
+  color: #7C33C5;
+}
+
+.filter-tag-text {
+  white-space: nowrap;
+}
+
+.filter-tag-close {
+  font-size: 16px;
+  cursor: pointer;
+  line-height: 1;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.filter-tag-close:hover {
+  opacity: 1;
+}
+
+.filter-tags-clear {
+  font-size: 14px;
+  color: #999;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.filter-tags-clear:hover {
+  color: #7C33C5;
+  background-color: rgba(124, 51, 197, 0.08);
+}
